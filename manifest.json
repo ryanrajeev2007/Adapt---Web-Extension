@@ -1,0 +1,36 @@
+{
+    "manifest_version": 3,
+    "name": "Adapt",
+    "version": "1.0.0",
+    "description": "The web adapts to you.",
+    "action": {
+        "default_popup": "popup/popup.html"
+    },
+    "permissions": [
+        "storage"
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "assets/fonts/OpenDyslexic-Regular.otf"
+            ],
+            "matches": [
+                "<all_urls>"
+            ]
+        }
+    ],
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "content/content.js"
+            ],
+            "css": [
+                "content/content.css"
+            ],
+            "run_at": "document_idle"
+        }
+    ]
+}
