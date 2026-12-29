@@ -14,3 +14,10 @@ node_modules/
 # Build output
 dist/
 build/
+
+# Unreviewed speech metadata and credentials
+assets/audio/.review.json
+.env
+.env.*
+assets/audio/pending/
+assets/audio/*.tmp

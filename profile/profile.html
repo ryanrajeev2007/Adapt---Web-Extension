@@ -24,6 +24,26 @@
         </div>
 
 
+        <div class="section guided-setup">
+            <button id="startGuided" type="button">Guided setup</button>
+            <section id="guidedPanel" hidden aria-label="Guided accessibility profile">
+                <p id="guidedProgress"></p>
+                <h2 id="guidedQuestion" tabindex="-1"></h2>
+                <div class="guided-actions">
+                    <button id="guidedYes" type="button" hidden>Yes</button>
+                    <button id="guidedNo" type="button" hidden>No</button>
+                    <button id="guidedNext" type="button">Start questions</button>
+                    <button id="guidedBack" type="button" disabled>Back</button>
+                </div>
+                <div class="guided-actions">
+                    <button id="guidedReplay" type="button">Replay audio</button>
+                    <button id="guidedStop" type="button">Stop audio</button>
+                    <button id="guidedClose" type="button">Exit setup</button>
+                </div>
+                <p id="guidedAudioStatus" role="status" aria-live="polite"></p>
+            </section>
+        </div>
+
         <div class="section">
 
             <h2>Reading</h2>
@@ -79,7 +99,7 @@
 
             <label>
                 <input type="checkbox" id="simplifyPages">
-                Simplify pages
+                Simplify pages (coming soon)
             </label>
 
         </div>
@@ -91,7 +111,7 @@
 
             <label>
                 <input type="checkbox" id="voiceAssistant">
-                Voice assistant
+                Voice assistant (coming soon)
             </label>
 
         </div>
@@ -99,11 +119,14 @@
 
         <button id="saveProfile">Save Profile</button>
 
-        <p id="status"></p>
+        <p id="status" role="status"></p>
 
     </div>
 
     <script src="profile.js"></script>
+    <script src="questions.js"></script>
+    <script src="questionnaire.js"></script>
+    <script src="guided.js"></script>
 
 </body>
 

@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "language": "en",
+  "clips": {
+    "intro": {
+      "text": "Welcome to Adapt. I will ask nine short questions to help you set up your accessibility preferences. Choose yes or no, and take your time.",
+      "file": "en/intro.mp3",
+      "textHash": "4b36ced11f521bae2a55d20c45af54408a0b29a2a3bf96aca739f21ee68e153a",
+      "audioHash": "361d98e2585803645513075d7611a2eb031f6860d04e775d5507dec5b59c40f4",
+      "model": "eleven_v3",
+      "voice": "hpp4J3VqNfWAUOO0d1Us",
+      "approved": true
+    },
+    "question.largeText": {
+      "text": "Would you like websites to display larger text so that reading feels more comfortable?",
+      "file": "en/question.largeText.mp3",
+      "textHash": "7e121c0d810fc113edc5d766b41f76e48cd8193b40559e97d0e5337b705393bd",
+      "audioHash": "9ad6d4b2d1e745e98cc9c761784f7858cbe7b9cd566b0af9d23910052da917c3",
+      "model": "eleven_v3",
+      "voice": "hpp4J3VqNfWAUOO0d1Us",
+      "approved": true
+    },
+    "question.moreSpacing": {
+      "text": "Would you prefer more space between lines, paragraphs and controls?",
+      "file": "en/question.moreSpacing.mp3",
+      "textHash": "e85e3654d87c4ca4c29ea314093db13636925f0269956a6cedabcf4c3b5643e6",
+      "audioHash": "3d400dbac0267f0780d532cd83d50d5db402cfc04b5dec8a9298818253b5c015",
+      "model": "eleven_v3",
+      "voice": "hpp4J3VqNfWAUOO0d1Us",
+      "approved": true
+    },
+    "question.dyslexiaFont": {
+      "text": "Would you like to try a dyslexia-friendly font? You can change it whenever you prefer.",
+      "file": "en/question.dyslexiaFont.mp3",
+      "textHash": "ae02278e034c2774d2185a9001f802218a5eed2aeb77d20de196179a850e48e8",
+      "audioHash": "26765aad317cdbe73a92c77412e6ed9cc2257b74a5c5dbe0954aefcec29ce9f3",
+      "model": "eleven_v3",
+      "voice": "hpp4J3VqNfWAUOO0d1Us",
+      "approved": true
+    },
+    "question.readAloud": {
+      "text": "Would you like a button that reads web pages aloud using your browser's voice?",
+      "file": "en/question.readAloud.mp3",
+      "textHash": "8da7378cd12976b60ec841648e9c1504b81f02aef9f3d9c5448c7b9e66bb67b2",
+      "audioHash": "66ad006e92f03675cc03d7b45da13615666d48cdb94d5f9ee780909ace9b450c",
+      "model": "eleven_v3",
+      "voice": "hpp4J3VqNfWAUOO0d1Us",
+      "approved": true
+    },
+    "question.highContrast": {
+      "text": "Would clearer differences between text, links and backgrounds help you read?",
+      "file": "en/question.highContrast.mp3",
+      "textHash": "0cea5689a08867047c5f87ae7152bc85615d09a253fc78ff640d3fd8a71eb742",
+      "audioHash": "64463b95c03c8da58b5002bbed50ad0d738244836d33ce2801d36bb7055611c4",
+      "model": "eleven_v3",
+      "voice": "hpp4J3VqNfWAUOO0d1Us",
+      "approved": true
+    },
+    "question.largeButtons": {
+      "text": "Would you like larger buttons and controls that are easier to select?",
+      "file": "en/question.largeButtons.mp3",
+      "textHash": "5feb03b7ece95426313755198c0073ab9c6b12766e1bea018845aa51f70aac3c",
+      "audioHash": "e6fb7a47185738567d7b2dcfb5da6712f9212d38245453735c94c58348b2b20d",
+      "model": "eleven_v3",
+      "voice": "hpp4J3VqNfWAUOO0d1Us",
+      "approved": true
+    },
+    "question.reduceMotion": {
+      "text": "Would you prefer fewer animations and less movement on websites?",
+      "file": "en/question.reduceMotion.mp3",
+      "textHash": "c5065c919439a4b9d1ac662e4fe63cd712466f3b648dc5b562096db80d483ffe",
+      "audioHash": "01446862f3987ca230c1e00aa3033d281becd9838c5bcb3b9479e5abbf08bae4",
+      "model": "eleven_v3",
+      "voice": "hpp4J3VqNfWAUOO0d1Us",
+      "approved": true
+    },
+    "question.simplifyPages": {
+      "text": "Would you like to save a preference for simpler pages with fewer distractions? This feature is still a prototype.",
+      "file": "en/question.simplifyPages.mp3",
+      "textHash": "d33c02c84f681a04a0b2d78f9ef442b422eaf747c6d4de68a1728741065b345a",
+      "audioHash": "dda200149801cd132ae596b4538dba8d61002eab1c595aa882f69346179019d3",
+      "model": "eleven_v3",
+      "voice": "hpp4J3VqNfWAUOO0d1Us",
+      "approved": true
+    },
+    "question.voiceAssistant": {
+      "text": "Would you like to save a preference for voice-assisted interaction? This feature is still a prototype.",
+      "file": "en/question.voiceAssistant.mp3",
+      "textHash": "e14e95e3883e34a1a04bc4e847a02599aed3ef749647b839dab556d22568d17a",
+      "audioHash": "f058097b1746e8d345a8627244a01983b5d20a0f2d3e8a2de5879101a8feaada",
+      "model": "eleven_v3",
+      "voice": "hpp4J3VqNfWAUOO0d1Us",
+      "approved": true
+    },
+    "complete": {
+      "text": "You have answered all nine questions. Review your preferences, then select Save Profile to apply them. You can change your choices at any time.",
+      "file": "en/complete.mp3",
+      "textHash": "2f1678e17146dee9c18ee74e5f153297f30e643e52df692d57b3b197acf1c023",
+      "audioHash": "b2541a7190d6bf391d48efc66bc59696cc57767a5d35b41024b08df8bfb39870",
+      "model": "eleven_v3",
+      "voice": "hpp4J3VqNfWAUOO0d1Us",
+      "approved": true
+    }
+  }
+}

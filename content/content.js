@@ -1,213 +1,218 @@
-chrome.storage.local.get(["adaptProfile"], (result) => {
+(() => {
+    let profile = {};
+    let enabled = true;
 
-    const profile = result.adaptProfile;
-
-    if (!profile) {
-        console.log("Adapt: No profile found");
-        return;
-    }
-
-
-    // ==========================================
-    // CREATE ADAPT ACCESSIBILITY STYLES
-    // ==========================================
-
-    const style = document.createElement("style");
-
-    style.id = "adapt-accessibility-styles";
-
-    let css = "";
+    function renderStyles() {
+        document.getElementById("adapt-accessibility-styles")?.remove();
+        if (!enabled) return;
 
 
-    // ==========================================
-    // LOAD OPENDYSLEXIC FONT
-    // ==========================================
+        // ==========================================
+        // CREATE ADAPT ACCESSIBILITY STYLES
+        // ==========================================
 
-    css += `
-        @font-face {
-            font-family: "AdaptDyslexic";
-            src: url("${chrome.runtime.getURL("assets/fonts/OpenDyslexic-Regular.otf")}") format("opentype");
-            font-weight: normal;
-            font-style: normal;
+        const style = document.createElement("style");
+
+        style.id = "adapt-accessibility-styles";
+
+        let css = "";
+
+
+        // ==========================================
+        // LOAD OPENDYSLEXIC FONT
+        // ==========================================
+
+        css += `
+            @font-face {
+                font-family: "AdaptDyslexic";
+                src: url("${chrome.runtime.getURL("assets/fonts/OpenDyslexic-Regular.otf")}") format("opentype");
+                font-weight: normal;
+                font-style: normal;
+            }
+        `;
+
+
+        // ==========================================
+        // DYSLEXIA-FRIENDLY FONT
+        // ==========================================
+
+        if (profile.dyslexiaFont) {
+
+            css += `
+                body,
+                body * {
+                    font-family: "AdaptDyslexic", sans-serif !important;
+                }
+            `;
+
+            console.log("Adapt: Dyslexia-friendly font enabled");
         }
-    `;
 
 
-    // ==========================================
-    // DYSLEXIA-FRIENDLY FONT
-    // ==========================================
+        // ==========================================
+        // LARGER TEXT
+        // ==========================================
 
-    if (profile.dyslexiaFont) {
+        if (profile.largeText) {
 
-        css += `
-            body,
-            body * {
-                font-family: "AdaptDyslexic", sans-serif !important;
-            }
-        `;
+            css += `
+                body {
+                    zoom: ${typeof profile.textScale === "number" && Number.isFinite(profile.textScale) ? Math.max(1, Math.min(1.6, profile.textScale)) : 1.15} !important;
+                }
 
-        console.log("Adapt: Dyslexia-friendly font enabled");
-    }
+                p,
+                li,
+                label,
+                input,
+                textarea,
+                button {
+                    line-height: 1.4 !important;
+                }
+            `;
 
-
-    // ==========================================
-    // LARGER TEXT
-    // ==========================================
-
-    if (profile.largeText) {
-
-        css += `
-            body {
-                zoom: 1.15 !important;
-            }
-
-            p,
-            li,
-            label,
-            input,
-            textarea,
-            button {
-                line-height: 1.4 !important;
-            }
-        `;
-
-        console.log("Adapt: Larger text enabled");
-    }
+            console.log("Adapt: Larger text enabled");
+        }
 
 
-    // ==========================================
-    // MORE SPACING
-    // ==========================================
+        // ==========================================
+        // MORE SPACING
+        // ==========================================
 
-    if (profile.moreSpacing) {
+        if (profile.moreSpacing) {
 
-        css += `
-            p {
-                line-height: 1.8 !important;
-                margin-bottom: 1.2em !important;
-            }
+            css += `
+                p {
+                    line-height: 1.8 !important;
+                    margin-bottom: 1.2em !important;
+                }
 
-            li {
-                margin-bottom: 0.7em !important;
-                line-height: 1.7 !important;
-            }
+                li {
+                    margin-bottom: 0.7em !important;
+                    line-height: 1.7 !important;
+                }
 
-            button,
-            input,
-            textarea,
-            select {
-                margin: 6px !important;
-            }
+                button,
+                input,
+                textarea,
+                select {
+                    margin: 6px !important;
+                }
 
-            h1,
-            h2,
-            h3,
-            h4 {
-                margin-top: 1.2em !important;
-                margin-bottom: 0.7em !important;
-            }
-        `;
+                h1,
+                h2,
+                h3,
+                h4 {
+                    margin-top: 1.2em !important;
+                    margin-bottom: 0.7em !important;
+                }
+            `;
 
-        console.log("Adapt: More spacing enabled");
-    }
-
-
-    // ==========================================
-    // HIGHER CONTRAST
-    // ==========================================
-
-    if (profile.highContrast) {
-
-        css += `
-            body {
-                color: #ffffff !important;
-            }
-
-            a {
-                color: #66b3ff !important;
-                text-decoration: underline !important;
-            }
-
-            button,
-            input,
-            textarea,
-            select {
-                border: 2px solid #ffffff !important;
-            }
-
-            hr {
-                border-color: #ffffff !important;
-            }
-
-            input:focus,
-            textarea:focus,
-            select:focus,
-            button:focus {
-                outline: 3px solid #ff1738 !important;
-                outline-offset: 3px !important;
-            }
-        `;
-
-        console.log("Adapt: Higher contrast enabled");
-    }
+            console.log("Adapt: More spacing enabled");
+        }
 
 
-    // ==========================================
-    // LARGER BUTTONS
-    // ==========================================
+        // ==========================================
+        // HIGHER CONTRAST
+        // ==========================================
 
-    if (profile.largeButtons) {
+        if (profile.highContrast) {
 
-        css += `
-            button,
-            input[type="button"],
-            input[type="submit"],
-            input[type="reset"],
-            a[role="button"],
-            [role="button"] {
-                min-height: 48px !important;
-                min-width: 48px !important;
-                padding: 12px 18px !important;
-            }
-        `;
+            css += `
+                body, body * {
+                    color: #ffffff !important;
+                    background-color: #111111 !important;
+                    background-image: none !important;
+                }
 
-        console.log("Adapt: Larger buttons enabled");
-    }
+                a {
+                    color: #66b3ff !important;
+                    text-decoration: underline !important;
+                }
 
+                button,
+                input,
+                textarea,
+                select {
+                    border: 2px solid #ffffff !important;
+                }
 
-    // ==========================================
-    // REDUCE ANIMATIONS
-    // ==========================================
+                hr {
+                    border-color: #ffffff !important;
+                }
 
-    if (profile.reduceMotion) {
+                input:focus,
+                textarea:focus,
+                select:focus,
+                button:focus {
+                    outline: 3px solid #ff1738 !important;
+                    outline-offset: 3px !important;
+                }
+            `;
 
-        css += `
-            *,
-            *::before,
-            *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-                scroll-behavior: auto !important;
-            }
-        `;
-
-        console.log("Adapt: Reduced motion enabled");
-    }
+            console.log("Adapt: Higher contrast enabled");
+        }
 
 
-    // ==========================================
-    // ADD ACCESSIBILITY STYLES
-    // ==========================================
+        // ==========================================
+        // LARGER BUTTONS
+        // ==========================================
 
-    if (css !== "") {
+        if (profile.largeButtons) {
 
-        style.textContent = css;
+            css += `
+                button,
+                input[type="button"],
+                input[type="submit"],
+                input[type="reset"],
+                a[role="button"],
+                [role="button"] {
+                    min-height: 48px !important;
+                    min-width: 48px !important;
+                    padding: 12px 18px !important;
+                }
+            `;
 
-        document.documentElement.appendChild(style);
+            console.log("Adapt: Larger buttons enabled");
+        }
+
+
+        // ==========================================
+        // REDUCE ANIMATIONS
+        // ==========================================
+
+        if (profile.reduceMotion) {
+
+            css += `
+                *,
+                *::before,
+                *::after {
+                    animation-duration: 0.01ms !important;
+                    animation-iteration-count: 1 !important;
+                    animation-delay: 0ms !important;
+                    transition-duration: 0.01ms !important;
+                    transition-delay: 0ms !important;
+                    scroll-behavior: auto !important;
+                }
+            `;
+
+            console.log("Adapt: Reduced motion enabled");
+        }
+
+
+        // ==========================================
+        // ADD ACCESSIBILITY STYLES
+        // ==========================================
+
+        if (css !== "") {
+
+            style.textContent = css;
+
+            document.documentElement.appendChild(style);
+
+        }
+
 
     }
-
 
     // ==========================================
     // READ ALOUD SYSTEM
@@ -218,6 +223,7 @@ chrome.storage.local.get(["adaptProfile"], (result) => {
     let speechChunks = [];
 
     let currentChunk = 0;
+    let readingSession = 0;
 
     let selectedVoice = null;
 
@@ -396,6 +402,9 @@ chrome.storage.local.get(["adaptProfile"], (result) => {
 
         }
 
+        if (element.parentElement && !isElementVisible(element.parentElement)) {
+            return false;
+        }
 
         return true;
 
@@ -483,7 +492,7 @@ chrome.storage.local.get(["adaptProfile"], (result) => {
 
                 if (
                     element.closest(
-                        "#adapt-floating-control"
+                        "script, style, noscript, nav, footer, aside, form, iframe, svg, canvas, video, audio, button, input, textarea, select, option, [hidden], [aria-hidden='true'], [role='navigation'], [role='banner'], [role='contentinfo'], [role='complementary'], #adapt-floating-control"
                     )
                 ) {
 
@@ -605,7 +614,7 @@ chrome.storage.local.get(["adaptProfile"], (result) => {
         if (article) {
 
             source =
-                article.cloneNode(true);
+                article;
 
         }
 
@@ -625,7 +634,7 @@ chrome.storage.local.get(["adaptProfile"], (result) => {
             if (main) {
 
                 source =
-                    main.cloneNode(true);
+                    main;
 
             }
 
@@ -674,8 +683,7 @@ chrome.storage.local.get(["adaptProfile"], (result) => {
 
 
                 source =
-                    visibleCandidates[0]
-                        .cloneNode(true);
+                    visibleCandidates[0];
 
             }
 
@@ -689,55 +697,11 @@ chrome.storage.local.get(["adaptProfile"], (result) => {
         if (!source) {
 
             source =
-                document.body.cloneNode(
-                    true
-                );
+                document.body;
 
         }
 
 
-        // ======================================
-        // REMOVE UNWANTED ELEMENTS
-        // ======================================
-
-        const unwanted =
-            source.querySelectorAll(
-                `
-                script,
-                style,
-                noscript,
-                nav,
-                footer,
-                aside,
-                form,
-                iframe,
-                svg,
-                canvas,
-                video,
-                audio,
-                button,
-                input,
-                textarea,
-                select,
-                option,
-                [hidden],
-                [aria-hidden="true"],
-                [role="navigation"],
-                [role="banner"],
-                [role="contentinfo"],
-                [role="complementary"],
-                #adapt-floating-control
-                `
-            );
-
-
-        unwanted.forEach(
-            (element) => {
-
-                element.remove();
-
-            }
-        );
 
 
         // ======================================
@@ -931,6 +895,8 @@ chrome.storage.local.get(["adaptProfile"], (result) => {
     // ==========================================
 
     function stopReading() {
+        readingSession++;
+        setReadingState(false);
 
         if (
             "speechSynthesis" in window
@@ -990,6 +956,7 @@ chrome.storage.local.get(["adaptProfile"], (result) => {
                 currentChunk
                 ]
             );
+        const session = readingSession;
 
 
         // ======================================
@@ -1029,7 +996,7 @@ chrome.storage.local.get(["adaptProfile"], (result) => {
         utterance.onend =
             () => {
 
-                if (!isReading) {
+                if (!isReading || session !== readingSession) {
                     return;
                 }
 
@@ -1042,7 +1009,7 @@ chrome.storage.local.get(["adaptProfile"], (result) => {
                 setTimeout(
                     () => {
 
-                        if (isReading) {
+                        if (isReading && session === readingSession) {
 
                             speakNextChunk();
 
@@ -1061,6 +1028,7 @@ chrome.storage.local.get(["adaptProfile"], (result) => {
 
         utterance.onerror =
             (event) => {
+                if (session !== readingSession) return;
 
                 console.error(
                     "Adapt: Speech error",
@@ -1118,7 +1086,6 @@ chrome.storage.local.get(["adaptProfile"], (result) => {
             "Adapt: Extracted readable text:"
         );
 
-        console.log(text);
 
 
         // Stop previous speech
@@ -1970,17 +1937,26 @@ chrome.storage.local.get(["adaptProfile"], (result) => {
     // WAIT FOR PAGE BODY
     // ==========================================
 
-    if (document.body) {
-
-        createAdaptIndicator();
-
-    } else {
-
-        document.addEventListener(
-            "DOMContentLoaded",
-            createAdaptIndicator
-        );
-
+    function refresh() {
+        renderStyles();
+        if (isReading) stopReading();
+        document.getElementById("adapt-floating-control")?.remove();
+        voiceButton = null;
+        if (enabled && profile.readAloud && document.body) createAdaptIndicator();
     }
 
-});
+    const changedKeys = new Set();
+    chrome.storage.onChanged.addListener((changes, area) => {
+        if (area !== "local" || !("adaptProfile" in changes || "accessibilityEnabled" in changes)) return;
+        for (const key of Object.keys(changes)) changedKeys.add(key);
+        if ("adaptProfile" in changes) profile = changes.adaptProfile.newValue || {};
+        if ("accessibilityEnabled" in changes) enabled = changes.accessibilityEnabled.newValue !== false;
+        refresh();
+    });
+    chrome.storage.local.get(["adaptProfile", "accessibilityEnabled"], (result) => {
+        if (!changedKeys.has("adaptProfile")) profile = result.adaptProfile || {};
+        if (!changedKeys.has("accessibilityEnabled")) enabled = result.accessibilityEnabled !== false;
+        refresh();
+    });
+    document.addEventListener("DOMContentLoaded", refresh);
+})();
