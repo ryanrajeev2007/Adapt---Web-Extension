@@ -25,7 +25,7 @@
                 </div>
             </div>
 
-            <button class="settings">⚙</button>
+            <button class="settings" aria-label="Open settings">⚙</button>
         </div>
 
 
@@ -38,7 +38,7 @@
             </div>
 
             <label class="switch">
-                <input type="checkbox" id="accessibilityToggle" checked>
+                <input type="checkbox" id="accessibilityToggle" aria-label="Enable accessibility" checked disabled>
                 <span class="slider"></span>
             </label>
 
@@ -70,7 +70,7 @@
                 Voice Assistant
             </div>
 
-            <span class="active">Active</span>
+            <span>Coming soon</span>
 
         </div>
 
@@ -84,8 +84,9 @@
             </div>
 
             <div class="controls">
-                <button>−</button>
-                <button>+</button>
+                <button id="textSmaller" aria-label="Decrease text size" disabled>−</button>
+                <output id="textSizeValue" aria-live="polite">100%</output>
+                <button id="textLarger" aria-label="Increase text size" disabled>+</button>
             </div>
 
         </div>
@@ -100,8 +101,9 @@
             </div>
 
             <div class="controls">
-                <button>−</button>
-                <button>+</button>
+                <button id="contrastOff" aria-label="Use default contrast" disabled>−</button>
+                <output id="contrastValue" aria-live="polite">Default</output>
+                <button id="contrastOn" aria-label="Use high contrast" disabled>+</button>
             </div>
 
         </div>
@@ -116,7 +118,7 @@
             </div>
 
             <label class="switch small">
-                <input type="checkbox">
+                <input type="checkbox" aria-label="Simplify page (coming soon)" disabled>
                 <span class="slider"></span>
             </label>
 
@@ -135,6 +137,7 @@
 
     </div>
 
+    <p id="popupStatus" role="status">Simplify Page and Voice Assistant are coming soon.</p>
     <script src="popup.js"></script>
 
 </body>

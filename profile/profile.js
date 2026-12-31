@@ -1,11 +1,19 @@
 const saveButton = document.getElementById("saveProfile");
 const status = document.getElementById("status");
+let savedProfile = {};
+saveButton.disabled = true;
 
 
 // Load saved profile when the page opens
 chrome.storage.local.get(["adaptProfile"], (result) => {
 
     const profile = result.adaptProfile;
+    if (chrome.runtime.lastError) {
+        status.textContent = "Could not load profile. Reopen settings and try again.";
+        return;
+    }
+    savedProfile = profile || {};
+    saveButton.disabled = false;
 
     if (!profile) {
         return;
@@ -31,6 +39,7 @@ chrome.storage.local.get(["adaptProfile"], (result) => {
 saveButton.addEventListener("click", () => {
 
     const profile = {
+        ...savedProfile,
 
         largeText: document.getElementById("largeText").checked,
         moreSpacing: document.getElementById("moreSpacing").checked,
@@ -46,11 +55,18 @@ saveButton.addEventListener("click", () => {
         voiceAssistant: document.getElementById("voiceAssistant").checked
 
     };
+    profile.textScale = profile.largeText
+        ? (savedProfile.largeText ? savedProfile.textScale || 1.15 : 1.15) : 1;
 
 
     chrome.storage.local.set({
         adaptProfile: profile
     }, () => {
+        if (chrome.runtime.lastError) {
+            status.textContent = "Could not save profile. Please try again.";
+            return;
+        }
+        savedProfile = profile;
 
         status.textContent = "Profile saved!";
         status.style.color = "#ff1738";

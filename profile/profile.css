@@ -170,3 +170,53 @@ h1 {
 
     font-size: 14px;
 }
+.guided-setup button {
+    min-height: 44px;
+    padding: 10px 15px;
+    border: 1px solid #777;
+    border-radius: 8px;
+    background: #202020;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.guided-setup button:focus-visible,
+#guidedQuestion:focus-visible {
+    outline: 2px solid #ff1738;
+    outline-offset: 3px;
+}
+
+.guided-setup button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+#startGuided,
+#guidedNext,
+#guidedYes {
+    background: #bd1230;
+    border-color: #ff1738;
+}
+
+.guided-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+#guidedProgress,
+#guidedAudioStatus {
+    color: #ccc;
+    line-height: 1.5;
+}
+
+#guidedQuestion {
+    line-height: 1.5;
+    margin: 12px 0;
+}
+
+[hidden] {
+    display: none !important;
+}

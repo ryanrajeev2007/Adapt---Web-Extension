@@ -1,7 +1,7 @@
 {
     "manifest_version": 3,
     "name": "Adapt",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "The web adapts to you.",
     "action": {
         "default_popup": "popup/popup.html"
